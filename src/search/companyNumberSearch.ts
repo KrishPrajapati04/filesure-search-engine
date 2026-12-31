@@ -22,7 +22,7 @@ export function isIdentifierLike(value: string): boolean {
   return /^\d+$/.test(value) || /^[LU]\d/.test(value) || isPlausibleNearCin(value)
 }
 
-function isPlausibleNearCin(value: string): boolean {
+export function isPlausibleNearCin(value: string): boolean {
   if (value.length < 20 || value.length > 22 || !/^[A-Z0-9]+$/.test(value)) return false
   const digits = value.replace(/\D/g, '').length
   return digits >= 14 && value.length - digits >= 5

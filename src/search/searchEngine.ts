@@ -1,5 +1,5 @@
 import type { Company } from '../types/company.ts'
-import { isIdentifierLike, searchCompanyNumbers } from './companyNumberSearch.ts'
+import { isIdentifierLike, isPlausibleNearCin, isValidCinPrefix, searchCompanyNumbers } from './companyNumberSearch.ts'
 import { searchFuzzyNames } from './fuzzyNameSearch.ts'
 import { normalizeCompanyName, normalizeCompanyNumber, withoutLegalSuffix } from './normalize.ts'
 import { buildSearchIndex, type IndexedName, type NameField, type SearchIndex } from './searchIndex.ts'
@@ -27,6 +27,28 @@ export interface SearchResult {
 const legalTokens = new Set(['private', 'limited'])
 const maxQueryLength = 256
 
+export type SearchInput =
+  | { kind: 'empty' | 'invalid' }
+  | { kind: 'number'; query: string }
+  | { kind: 'name'; normalizedName: string; nameWithoutSuffix: string; meaningfulTokens: string[] }
+
+/** Shared input rules for the search engine and application state. */
+export function classifySearchInput(rawQuery: string): SearchInput {
+  const query = rawQuery.trim()
+  if (!query) return { kind: 'empty' }
+  if (query.length > maxQueryLength) return { kind: 'invalid' }
+  const number = normalizeCompanyNumber(query)
+  if (isIdentifierLike(number)) {
+    return isValidCinPrefix(number) || isPlausibleNearCin(number)
+      ? { kind: 'number', query } : { kind: 'invalid' }
+  }
+  const normalizedName = normalizeCompanyName(query)
+  const nameWithoutSuffix = withoutLegalSuffix(normalizedName)
+  const meaningfulTokens = nameWithoutSuffix.split(' ').filter((token) => token && !legalTokens.has(token))
+  if (normalizedName.length < 3 || meaningfulTokens.length === 0) return { kind: 'invalid' }
+  return { kind: 'name', normalizedName, nameWithoutSuffix, meaningfulTokens }
+}
+
 type NameMatch = { rank: number; matchType: MatchType; matchedField: NameField }
 
 function matchName(name: IndexedName, query: string, tokens: readonly string[]): NameMatch | null {
@@ -45,25 +67,21 @@ function matchName(name: IndexedName, query: string, tokens: readonly string[]):
 }
 
 export function searchCompanies(index: SearchIndex, rawQuery: string): SearchResult[] {
-  const query = rawQuery.trim()
-  if (!query) {
+  const input = classifySearchInput(rawQuery)
+  if (input.kind === 'empty') {
     return index.entries.map(({ company }) => ({ company, matchType: 'all', matchedField: null }))
   }
-  if (query.length > maxQueryLength) return []
-
-  const normalizedNumber = normalizeCompanyNumber(query)
-  if (isIdentifierLike(normalizedNumber)) {
-    return searchCompanyNumbers(index, query).map(({ entry, matchType }) => ({
+  if (input.kind === 'invalid') return []
+  if (input.kind === 'number') {
+    return searchCompanyNumbers(index, input.query).map(({ entry, matchType }) => ({
       company: entry.company,
       matchType,
       matchedField: 'company_number',
     }))
   }
 
-  const normalizedName = normalizeCompanyName(query)
-  const nameWithoutSuffix = withoutLegalSuffix(normalizedName)
-  const meaningfulTokens = nameWithoutSuffix.split(' ').filter((token) => token && !legalTokens.has(token))
-  if (normalizedName.length < 3 || meaningfulTokens.length === 0) return []
+  if (input.kind !== 'name') return []
+  const { normalizedName, nameWithoutSuffix, meaningfulTokens } = input
 
   const matches: { result: SearchResult; rank: number; fieldRank: number }[] = []
   for (const entry of index.entries) {
