@@ -10,7 +10,7 @@
     "prebuild": "npm run prepare:data",
     "build": "tsc -b && vite build",
     "pretest": "npm run prepare:data",
-    "test": "node --test",
+    "test": "node --experimental-strip-types --test",
     "lint": "oxlint",
     "preview": "vite preview"
   },
