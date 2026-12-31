@@ -11,6 +11,8 @@
     "build": "tsc -b && vite build",
     "pretest": "npm run prepare:data",
     "test": "node --experimental-strip-types --test",
+    "preevaluate:search": "npm run prepare:data",
+    "evaluate:search": "node --experimental-strip-types scripts/evaluate-search.mjs",
     "lint": "oxlint",
     "preview": "vite preview"
   },

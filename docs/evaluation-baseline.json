@@ -1,0 +1,363 @@
+{
+  "records": 600,
+  "queries": 9896,
+  "duplicateNameQueries": 408,
+  "collisions": 0,
+  "thresholds": [
+    {
+      "threshold": 0.28,
+      "metrics": {
+        "held-out/exact-cin": {
+          "count": 114,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 100,
+          "falsePositiveRate": 0,
+          "meanMs": 0.0089,
+          "p95Ms": 0.0377
+        },
+        "held-out/cin-typo": {
+          "count": 456,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 100,
+          "falsePositiveRate": 0,
+          "meanMs": 0.098,
+          "p95Ms": 0.2098
+        },
+        "held-out/current-name": {
+          "count": 114,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 68.333,
+          "falsePositiveRate": 0,
+          "meanMs": 4.16,
+          "p95Ms": 7.1907
+        },
+        "tuning/exact-cin": {
+          "count": 486,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 100,
+          "falsePositiveRate": 0,
+          "meanMs": 0.0067,
+          "p95Ms": 0.019
+        },
+        "tuning/cin-typo": {
+          "count": 1944,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 100,
+          "falsePositiveRate": 0,
+          "meanMs": 0.0884,
+          "p95Ms": 0.1715
+        },
+        "tuning/current-name": {
+          "count": 486,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 72.617,
+          "falsePositiveRate": 0,
+          "meanMs": 4.1177,
+          "p95Ms": 6.9048
+        },
+        "held-out/former-name": {
+          "count": 21,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 63.492,
+          "falsePositiveRate": 0,
+          "meanMs": 3.5496,
+          "p95Ms": 5.9409
+        },
+        "tuning/former-name": {
+          "count": 69,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 64.679,
+          "falsePositiveRate": 0,
+          "meanMs": 3.4419,
+          "p95Ms": 5.6522
+        },
+        "held-out/suffix-free": {
+          "count": 78,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 79.882,
+          "falsePositiveRate": 0,
+          "meanMs": 4.4011,
+          "p95Ms": 8.5798
+        },
+        "held-out/abbreviation": {
+          "count": 94,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 61.364,
+          "falsePositiveRate": 0,
+          "meanMs": 4.4221,
+          "p95Ms": 7.8513
+        },
+        "held-out/partial-name": {
+          "count": 78,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 100,
+          "falsePositiveRate": 0,
+          "meanMs": 3.6943,
+          "p95Ms": 5.6622
+        },
+        "held-out/reordered": {
+          "count": 78,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 100,
+          "falsePositiveRate": 0,
+          "meanMs": 4.2438,
+          "p95Ms": 6.5912
+        },
+        "held-out/name-typo": {
+          "count": 724,
+          "top1": 70.718,
+          "top5": 98.895,
+          "completeness": 98.895,
+          "recall": 98.766,
+          "precision": 81.812,
+          "falsePositiveRate": 0,
+          "meanMs": 4.5149,
+          "p95Ms": 7.4966
+        },
+        "held-out/multi-word-typo": {
+          "count": 78,
+          "top1": 61.538,
+          "top5": 89.744,
+          "completeness": 89.744,
+          "recall": 88.889,
+          "precision": 80.537,
+          "falsePositiveRate": 0,
+          "meanMs": 3.7199,
+          "p95Ms": 6.6015
+        },
+        "held-out/no-match": {
+          "count": 82,
+          "top1": 0,
+          "top5": 0,
+          "completeness": 100,
+          "recall": null,
+          "precision": null,
+          "falsePositiveRate": 0,
+          "meanMs": 3.8661,
+          "p95Ms": 6.1611
+        },
+        "tuning/suffix-free": {
+          "count": 316,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 81.14,
+          "falsePositiveRate": 0,
+          "meanMs": 4.7133,
+          "p95Ms": 8.2507
+        },
+        "tuning/abbreviation": {
+          "count": 358,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 66.948,
+          "falsePositiveRate": 0,
+          "meanMs": 4.4727,
+          "p95Ms": 7.6801
+        },
+        "tuning/partial-name": {
+          "count": 316,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 100,
+          "falsePositiveRate": 0,
+          "meanMs": 3.8545,
+          "p95Ms": 6.0681
+        },
+        "tuning/reordered": {
+          "count": 316,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 100,
+          "falsePositiveRate": 0,
+          "meanMs": 4.7481,
+          "p95Ms": 8.0993
+        },
+        "tuning/name-typo": {
+          "count": 3052,
+          "top1": 74.509,
+          "top5": 99.115,
+          "completeness": 99.115,
+          "recall": 99.106,
+          "precision": 83.366,
+          "falsePositiveRate": 0,
+          "meanMs": 4.8334,
+          "p95Ms": 8.4253
+        },
+        "tuning/multi-word-typo": {
+          "count": 316,
+          "top1": 64.241,
+          "top5": 91.456,
+          "completeness": 91.456,
+          "recall": 91.712,
+          "precision": 81.571,
+          "falsePositiveRate": 0,
+          "meanMs": 4.1044,
+          "p95Ms": 7.0351
+        },
+        "tuning/no-match": {
+          "count": 319,
+          "top1": 0,
+          "top5": 0,
+          "completeness": 100,
+          "recall": null,
+          "precision": null,
+          "falsePositiveRate": 0,
+          "meanMs": 3.8979,
+          "p95Ms": 6.1363
+        },
+        "tuning/empty": {
+          "count": 1,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 100,
+          "falsePositiveRate": 0,
+          "meanMs": 0.1775,
+          "p95Ms": 0.1775
+        }
+      },
+      "diagnostics": {
+        "fuseAbsent": 0,
+        "tokenOrInputGate": 70,
+        "ranking": 0
+      },
+      "failures": [
+        {
+          "query": "quillon ago india",
+          "category": "name-typo",
+          "split": "tuning",
+          "top": null
+        },
+        {
+          "query": "quilon ago india",
+          "category": "multi-word-typo",
+          "split": "tuning",
+          "top": null
+        },
+        {
+          "query": "yashodeep ago",
+          "category": "name-typo",
+          "split": "tuning",
+          "top": null
+        },
+        {
+          "query": "yashdeep ago",
+          "category": "multi-word-typo",
+          "split": "tuning",
+          "top": null
+        },
+        {
+          "query": "harbourly ago india",
+          "category": "name-typo",
+          "split": "tuning",
+          "top": null
+        },
+        {
+          "query": "harburly ago india",
+          "category": "multi-word-typo",
+          "split": "tuning",
+          "top": null
+        },
+        {
+          "query": "vasundhra ago",
+          "category": "name-typo",
+          "split": "tuning",
+          "top": null
+        },
+        {
+          "query": "vasudhra ago",
+          "category": "multi-word-typo",
+          "split": "tuning",
+          "top": null
+        },
+        {
+          "query": "vasundhra ago india",
+          "category": "name-typo",
+          "split": "held-out",
+          "top": null
+        },
+        {
+          "query": "vasudhra ago india",
+          "category": "multi-word-typo",
+          "split": "held-out",
+          "top": null
+        },
+        {
+          "query": "nilgirica ago india",
+          "category": "name-typo",
+          "split": "tuning",
+          "top": null
+        },
+        {
+          "query": "nilgrica ago india",
+          "category": "multi-word-typo",
+          "split": "tuning",
+          "top": null
+        },
+        {
+          "query": "tarangini ago india",
+          "category": "name-typo",
+          "split": "tuning",
+          "top": null
+        },
+        {
+          "query": "taragini ago india",
+          "category": "multi-word-typo",
+          "split": "tuning",
+          "top": null
+        },
+        {
+          "query": "devgiri ago",
+          "category": "name-typo",
+          "split": "held-out",
+          "top": null
+        }
+      ]
+    }
+  ]
+}

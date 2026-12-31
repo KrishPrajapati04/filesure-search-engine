@@ -21,6 +21,7 @@ export interface SearchIndex {
   entries: readonly IndexedCompany[]
   byNumber: ReadonlyMap<string, IndexedCompany>
   fuzzyNames: Fuse<FuzzyName>
+  fuzzyThreshold: number
 }
 
 export interface FuzzyName {
@@ -45,7 +46,10 @@ function indexName(value: string, field: NameField): IndexedName {
   return { field, normalized, withoutSuffix, tokens: withoutSuffix.split(' ').filter(Boolean) }
 }
 
-export function buildSearchIndex(companies: readonly Company[]): SearchIndex {
+export function buildSearchIndex(companies: readonly Company[], fuzzyThreshold = FUZZY_NAME_THRESHOLD): SearchIndex {
+  if (!Number.isFinite(fuzzyThreshold) || fuzzyThreshold < 0 || fuzzyThreshold > 1) {
+    throw new Error('Fuzzy threshold must be between 0 and 1')
+  }
   const byNumber = new Map<string, IndexedCompany>()
   const entries = companies.map((company) => {
     const number = normalizeCompanyNumber(company.company_number)
@@ -65,11 +69,11 @@ export function buildSearchIndex(companies: readonly Company[]): SearchIndex {
     {
       keys: ['value'],
       includeScore: true,
-      threshold: FUZZY_NAME_THRESHOLD,
+      threshold: fuzzyThreshold,
       ignoreLocation: true,
       ignoreFieldNorm: true,
       minMatchCharLength: 3,
     },
   )
-  return { entries, byNumber, fuzzyNames }
+  return { entries, byNumber, fuzzyNames, fuzzyThreshold }
 }

@@ -1,0 +1,723 @@
+{
+  "records": 600,
+  "queries": 9896,
+  "duplicateNameQueries": 408,
+  "collisions": 0,
+  "thresholds": [
+    {
+      "threshold": 0.22,
+      "metrics": {
+        "tuning/exact-cin": {
+          "count": 486,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 100,
+          "falsePositiveRate": 0,
+          "meanMs": 0.013,
+          "p95Ms": 0.0298
+        },
+        "tuning/cin-typo": {
+          "count": 1944,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 100,
+          "falsePositiveRate": 0,
+          "meanMs": 0.1144,
+          "p95Ms": 0.2158
+        },
+        "tuning/current-name": {
+          "count": 486,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 72.617,
+          "falsePositiveRate": 0,
+          "meanMs": 4.1768,
+          "p95Ms": 7.0019
+        },
+        "tuning/former-name": {
+          "count": 69,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 64.679,
+          "falsePositiveRate": 0,
+          "meanMs": 3.5763,
+          "p95Ms": 5.2579
+        },
+        "tuning/suffix-free": {
+          "count": 316,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 81.14,
+          "falsePositiveRate": 0,
+          "meanMs": 3.1402,
+          "p95Ms": 5.6128
+        },
+        "tuning/abbreviation": {
+          "count": 358,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 66.948,
+          "falsePositiveRate": 0,
+          "meanMs": 3.0098,
+          "p95Ms": 4.8119
+        },
+        "tuning/partial-name": {
+          "count": 316,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 100,
+          "falsePositiveRate": 0,
+          "meanMs": 2.5822,
+          "p95Ms": 4.2335
+        },
+        "tuning/reordered": {
+          "count": 316,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 100,
+          "falsePositiveRate": 0,
+          "meanMs": 3.1356,
+          "p95Ms": 5.1268
+        },
+        "tuning/name-typo": {
+          "count": 3052,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 83.301,
+          "falsePositiveRate": 0,
+          "meanMs": 3.2119,
+          "p95Ms": 5.4484
+        },
+        "tuning/multi-word-typo": {
+          "count": 316,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 81.14,
+          "falsePositiveRate": 0,
+          "meanMs": 2.7164,
+          "p95Ms": 4.4626
+        },
+        "tuning/no-match": {
+          "count": 319,
+          "top1": 0,
+          "top5": 0,
+          "completeness": 100,
+          "recall": null,
+          "precision": null,
+          "falsePositiveRate": 0,
+          "meanMs": 2.5949,
+          "p95Ms": 4.2148
+        },
+        "tuning/empty": {
+          "count": 1,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 100,
+          "falsePositiveRate": 0,
+          "meanMs": 0.2701,
+          "p95Ms": 0.2701
+        }
+      },
+      "diagnostics": {
+        "fuseAbsent": 0,
+        "tokenOrInputGate": 0,
+        "ranking": 0
+      },
+      "failures": []
+    },
+    {
+      "threshold": 0.25,
+      "metrics": {
+        "tuning/exact-cin": {
+          "count": 486,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 100,
+          "falsePositiveRate": 0,
+          "meanMs": 0.0053,
+          "p95Ms": 0.0111
+        },
+        "tuning/cin-typo": {
+          "count": 1944,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 100,
+          "falsePositiveRate": 0,
+          "meanMs": 0.0687,
+          "p95Ms": 0.1303
+        },
+        "tuning/current-name": {
+          "count": 486,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 72.617,
+          "falsePositiveRate": 0,
+          "meanMs": 3.0129,
+          "p95Ms": 4.6214
+        },
+        "tuning/former-name": {
+          "count": 69,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 64.679,
+          "falsePositiveRate": 0,
+          "meanMs": 2.6439,
+          "p95Ms": 3.9564
+        },
+        "tuning/suffix-free": {
+          "count": 316,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 81.14,
+          "falsePositiveRate": 0,
+          "meanMs": 3.1595,
+          "p95Ms": 5.3185
+        },
+        "tuning/abbreviation": {
+          "count": 358,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 66.948,
+          "falsePositiveRate": 0,
+          "meanMs": 3.0368,
+          "p95Ms": 4.7229
+        },
+        "tuning/partial-name": {
+          "count": 316,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 100,
+          "falsePositiveRate": 0,
+          "meanMs": 2.6525,
+          "p95Ms": 3.9919
+        },
+        "tuning/reordered": {
+          "count": 316,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 100,
+          "falsePositiveRate": 0,
+          "meanMs": 3.2121,
+          "p95Ms": 4.9637
+        },
+        "tuning/name-typo": {
+          "count": 3052,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 83.301,
+          "falsePositiveRate": 0,
+          "meanMs": 3.3234,
+          "p95Ms": 5.3822
+        },
+        "tuning/multi-word-typo": {
+          "count": 316,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 81.14,
+          "falsePositiveRate": 0,
+          "meanMs": 2.778,
+          "p95Ms": 4.4544
+        },
+        "tuning/no-match": {
+          "count": 319,
+          "top1": 0,
+          "top5": 0,
+          "completeness": 100,
+          "recall": null,
+          "precision": null,
+          "falsePositiveRate": 0,
+          "meanMs": 2.6871,
+          "p95Ms": 3.9195
+        },
+        "tuning/empty": {
+          "count": 1,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 100,
+          "falsePositiveRate": 0,
+          "meanMs": 0.0132,
+          "p95Ms": 0.0132
+        }
+      },
+      "diagnostics": {
+        "fuseAbsent": 0,
+        "tokenOrInputGate": 0,
+        "ranking": 0
+      },
+      "failures": []
+    },
+    {
+      "threshold": 0.28,
+      "metrics": {
+        "tuning/exact-cin": {
+          "count": 486,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 100,
+          "falsePositiveRate": 0,
+          "meanMs": 0.0066,
+          "p95Ms": 0.0212
+        },
+        "tuning/cin-typo": {
+          "count": 1944,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 100,
+          "falsePositiveRate": 0,
+          "meanMs": 0.0758,
+          "p95Ms": 0.147
+        },
+        "tuning/current-name": {
+          "count": 486,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 72.617,
+          "falsePositiveRate": 0,
+          "meanMs": 3.2622,
+          "p95Ms": 5.036
+        },
+        "tuning/former-name": {
+          "count": 69,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 64.679,
+          "falsePositiveRate": 0,
+          "meanMs": 2.856,
+          "p95Ms": 3.948
+        },
+        "tuning/suffix-free": {
+          "count": 316,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 81.14,
+          "falsePositiveRate": 0,
+          "meanMs": 4.0473,
+          "p95Ms": 7.5613
+        },
+        "tuning/abbreviation": {
+          "count": 358,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 66.948,
+          "falsePositiveRate": 0,
+          "meanMs": 3.9882,
+          "p95Ms": 6.9073
+        },
+        "tuning/partial-name": {
+          "count": 316,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 100,
+          "falsePositiveRate": 0,
+          "meanMs": 3.4457,
+          "p95Ms": 5.8659
+        },
+        "tuning/reordered": {
+          "count": 316,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 100,
+          "falsePositiveRate": 0,
+          "meanMs": 4.1035,
+          "p95Ms": 7.3716
+        },
+        "tuning/name-typo": {
+          "count": 3052,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 83.301,
+          "falsePositiveRate": 0,
+          "meanMs": 4.2597,
+          "p95Ms": 7.4486
+        },
+        "tuning/multi-word-typo": {
+          "count": 316,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 81.14,
+          "falsePositiveRate": 0,
+          "meanMs": 3.5779,
+          "p95Ms": 6.2326
+        },
+        "tuning/no-match": {
+          "count": 319,
+          "top1": 0,
+          "top5": 0,
+          "completeness": 100,
+          "recall": null,
+          "precision": null,
+          "falsePositiveRate": 0,
+          "meanMs": 3.3296,
+          "p95Ms": 5.5376
+        },
+        "tuning/empty": {
+          "count": 1,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 100,
+          "falsePositiveRate": 0,
+          "meanMs": 0.0787,
+          "p95Ms": 0.0787
+        }
+      },
+      "diagnostics": {
+        "fuseAbsent": 0,
+        "tokenOrInputGate": 0,
+        "ranking": 0
+      },
+      "failures": []
+    },
+    {
+      "threshold": 0.31,
+      "metrics": {
+        "tuning/exact-cin": {
+          "count": 486,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 100,
+          "falsePositiveRate": 0,
+          "meanMs": 0.0117,
+          "p95Ms": 0.0313
+        },
+        "tuning/cin-typo": {
+          "count": 1944,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 100,
+          "falsePositiveRate": 0,
+          "meanMs": 0.0863,
+          "p95Ms": 0.1681
+        },
+        "tuning/current-name": {
+          "count": 486,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 72.617,
+          "falsePositiveRate": 0,
+          "meanMs": 4.1006,
+          "p95Ms": 6.5952
+        },
+        "tuning/former-name": {
+          "count": 69,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 64.679,
+          "falsePositiveRate": 0,
+          "meanMs": 3.625,
+          "p95Ms": 6.3363
+        },
+        "tuning/suffix-free": {
+          "count": 316,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 81.14,
+          "falsePositiveRate": 0,
+          "meanMs": 3.926,
+          "p95Ms": 6.0341
+        },
+        "tuning/abbreviation": {
+          "count": 358,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 66.948,
+          "falsePositiveRate": 0,
+          "meanMs": 3.8532,
+          "p95Ms": 6.194
+        },
+        "tuning/partial-name": {
+          "count": 316,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 100,
+          "falsePositiveRate": 0,
+          "meanMs": 3.3525,
+          "p95Ms": 5.4589
+        },
+        "tuning/reordered": {
+          "count": 316,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 100,
+          "falsePositiveRate": 0,
+          "meanMs": 3.919,
+          "p95Ms": 6.487
+        },
+        "tuning/name-typo": {
+          "count": 3052,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 83.301,
+          "falsePositiveRate": 0,
+          "meanMs": 4.1201,
+          "p95Ms": 6.6633
+        },
+        "tuning/multi-word-typo": {
+          "count": 316,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 81.14,
+          "falsePositiveRate": 0,
+          "meanMs": 3.4487,
+          "p95Ms": 5.6086
+        },
+        "tuning/no-match": {
+          "count": 319,
+          "top1": 0,
+          "top5": 0,
+          "completeness": 100,
+          "recall": null,
+          "precision": null,
+          "falsePositiveRate": 0,
+          "meanMs": 3.1944,
+          "p95Ms": 4.8914
+        },
+        "tuning/empty": {
+          "count": 1,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 100,
+          "falsePositiveRate": 0,
+          "meanMs": 0.0163,
+          "p95Ms": 0.0163
+        }
+      },
+      "diagnostics": {
+        "fuseAbsent": 0,
+        "tokenOrInputGate": 0,
+        "ranking": 0
+      },
+      "failures": []
+    },
+    {
+      "threshold": 0.34,
+      "metrics": {
+        "tuning/exact-cin": {
+          "count": 486,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 100,
+          "falsePositiveRate": 0,
+          "meanMs": 0.0053,
+          "p95Ms": 0.0112
+        },
+        "tuning/cin-typo": {
+          "count": 1944,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 100,
+          "falsePositiveRate": 0,
+          "meanMs": 0.0716,
+          "p95Ms": 0.129
+        },
+        "tuning/current-name": {
+          "count": 486,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 72.617,
+          "falsePositiveRate": 0,
+          "meanMs": 3.8675,
+          "p95Ms": 5.8928
+        },
+        "tuning/former-name": {
+          "count": 69,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 64.679,
+          "falsePositiveRate": 0,
+          "meanMs": 3.5659,
+          "p95Ms": 5.2161
+        },
+        "tuning/suffix-free": {
+          "count": 316,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 81.14,
+          "falsePositiveRate": 0,
+          "meanMs": 4.9617,
+          "p95Ms": 8.5073
+        },
+        "tuning/abbreviation": {
+          "count": 358,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 66.948,
+          "falsePositiveRate": 0,
+          "meanMs": 4.7839,
+          "p95Ms": 8.1517
+        },
+        "tuning/partial-name": {
+          "count": 316,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 100,
+          "falsePositiveRate": 0,
+          "meanMs": 4.0843,
+          "p95Ms": 6.9421
+        },
+        "tuning/reordered": {
+          "count": 316,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 100,
+          "falsePositiveRate": 0,
+          "meanMs": 4.8505,
+          "p95Ms": 8.6177
+        },
+        "tuning/name-typo": {
+          "count": 3052,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 83.301,
+          "falsePositiveRate": 0,
+          "meanMs": 5.0669,
+          "p95Ms": 8.7236
+        },
+        "tuning/multi-word-typo": {
+          "count": 316,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 81.14,
+          "falsePositiveRate": 0,
+          "meanMs": 4.2347,
+          "p95Ms": 6.9546
+        },
+        "tuning/no-match": {
+          "count": 319,
+          "top1": 0,
+          "top5": 0,
+          "completeness": 100,
+          "recall": null,
+          "precision": null,
+          "falsePositiveRate": 0,
+          "meanMs": 4.0616,
+          "p95Ms": 6.7493
+        },
+        "tuning/empty": {
+          "count": 1,
+          "top1": 100,
+          "top5": 100,
+          "completeness": 100,
+          "recall": 100,
+          "precision": 100,
+          "falsePositiveRate": 0,
+          "meanMs": 0.121,
+          "p95Ms": 0.121
+        }
+      },
+      "diagnostics": {
+        "fuseAbsent": 0,
+        "tokenOrInputGate": 0,
+        "ranking": 0
+      },
+      "failures": []
+    }
+  ]
+}
