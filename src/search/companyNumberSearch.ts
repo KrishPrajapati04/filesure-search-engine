@@ -1,7 +1,11 @@
 import type { IndexedCompany, SearchIndex } from './searchIndex.ts'
 import { normalizeCompanyNumber } from './normalize.ts'
+import { oneEditApart } from './oneEditApart.ts'
 
-export type NumberMatch = { entry: IndexedCompany; matchType: 'exact-company-number' | 'company-number-prefix' }
+export type NumberMatch = {
+  entry: IndexedCompany
+  matchType: 'exact-company-number' | 'company-number-prefix' | 'approximate-company-number'
+}
 
 const cinShape = 'LDDDDDLLDDDDLLLDDDDDD'
 
@@ -15,16 +19,28 @@ export function isValidCinPrefix(value: string): boolean {
 }
 
 export function isIdentifierLike(value: string): boolean {
-  return /^\d+$/.test(value) || /^[LU]\d/.test(value)
+  return /^\d+$/.test(value) || /^[LU]\d/.test(value) || isPlausibleNearCin(value)
+}
+
+function isPlausibleNearCin(value: string): boolean {
+  if (value.length < 20 || value.length > 22 || !/^[A-Z0-9]+$/.test(value)) return false
+  const digits = value.replace(/\D/g, '').length
+  return digits >= 14 && value.length - digits >= 5
 }
 
 export function searchCompanyNumbers(index: SearchIndex, query: string): NumberMatch[] {
   const number = normalizeCompanyNumber(query)
-  if (!isValidCinPrefix(number)) return []
   const exact = index.byNumber.get(number)
   if (exact) return [{ entry: exact, matchType: 'exact-company-number' }]
-  if (number.length === cinShape.length) return []
-  return index.entries
-    .filter((entry) => entry.number.startsWith(number))
-    .map((entry) => ({ entry, matchType: 'company-number-prefix' }))
+  const prefix = isValidCinPrefix(number) && number.length < cinShape.length
+    ? index.entries.filter((entry) => entry.number.startsWith(number)) : []
+  const results: NumberMatch[] = prefix.map((entry) => ({ entry, matchType: 'company-number-prefix' }))
+  if (!isPlausibleNearCin(number)) return results
+  const matched = new Set(prefix.map((entry) => entry.number))
+  for (const entry of index.entries) {
+    if (!matched.has(entry.number) && oneEditApart(number, entry.number)) {
+      results.push({ entry, matchType: 'approximate-company-number' })
+    }
+  }
+  return results
 }

@@ -1,5 +1,6 @@
 import type { Company } from '../types/company.ts'
 import { isIdentifierLike, searchCompanyNumbers } from './companyNumberSearch.ts'
+import { searchFuzzyNames } from './fuzzyNameSearch.ts'
 import { normalizeCompanyName, normalizeCompanyNumber, withoutLegalSuffix } from './normalize.ts'
 import { buildSearchIndex, type IndexedName, type NameField, type SearchIndex } from './searchIndex.ts'
 
@@ -7,16 +8,20 @@ export type MatchType =
   | 'all'
   | 'exact-company-number'
   | 'company-number-prefix'
+  | 'approximate-company-number'
   | 'exact-name'
   | 'exact-name-without-suffix'
   | 'prefix'
   | 'phrase'
   | 'tokens'
+  | 'fuzzy-name'
 
 export interface SearchResult {
   company: Company
   matchType: MatchType
   matchedField: 'company_number' | NameField | null
+  /** Fuse score (0 is best), present only for fuzzy name matches. */
+  score?: number
 }
 
 const legalTokens = new Set(['private', 'limited'])
@@ -81,7 +86,22 @@ export function searchCompanies(index: SearchIndex, rawQuery: string): SearchRes
 
   // Entries are already sorted by registered name and CIN, which breaks remaining ties.
   matches.sort((a, b) => a.rank - b.rank || a.fieldRank - b.fieldRank)
-  return matches.map(({ result }) => result)
+  const results = matches.map(({ result }) => result)
+  if (meaningfulTokens.join('').length < 5 || !meaningfulTokens.some((token) => token.length >= 4)) {
+    return results
+  }
+  const found = new Set(results.map((result) => result.company.company_number))
+  for (const match of searchFuzzyNames(index, nameWithoutSuffix)) {
+    if (found.has(match.entry.company.company_number)) continue
+    found.add(match.entry.company.company_number)
+    results.push({
+      company: match.entry.company,
+      matchType: 'fuzzy-name',
+      matchedField: match.field,
+      score: match.score,
+    })
+  }
+  return results
 }
 
 export function createSearchEngine(companies: readonly Company[]) {

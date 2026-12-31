@@ -1,4 +1,5 @@
 import type { Company } from '../types/company.ts'
+import Fuse from 'fuse.js'
 import { normalizeCompanyName, normalizeCompanyNumber, withoutLegalSuffix } from './normalize.ts'
 
 export type NameField = 'name' | 'old_name'
@@ -19,6 +20,23 @@ export interface IndexedCompany {
 export interface SearchIndex {
   entries: readonly IndexedCompany[]
   byNumber: ReadonlyMap<string, IndexedCompany>
+  fuzzyNames: Fuse<FuzzyName>
+}
+
+export interface FuzzyName {
+  entry: IndexedCompany
+  field: NameField
+  value: string
+}
+
+// A conservative starting point; tune with the dedicated search evaluation set.
+export const FUZZY_NAME_THRESHOLD = 0.28
+
+export function compareIndexedCompanies(a: IndexedCompany, b: IndexedCompany): number {
+  const first = a.names[0].normalized
+  const second = b.names[0].normalized
+  if (first !== second) return first < second ? -1 : 1
+  return a.number < b.number ? -1 : a.number > b.number ? 1 : 0
 }
 
 function indexName(value: string, field: NameField): IndexedName {
@@ -39,11 +57,19 @@ export function buildSearchIndex(companies: readonly Company[]): SearchIndex {
     return entry
   })
 
-  entries.sort((a, b) => {
-    const first = a.names[0].normalized
-    const second = b.names[0].normalized
-    if (first !== second) return first < second ? -1 : 1
-    return a.number < b.number ? -1 : a.number > b.number ? 1 : 0
-  })
-  return { entries, byNumber }
+  entries.sort(compareIndexedCompanies)
+  const fuzzyNames = new Fuse<FuzzyName>(
+    entries.flatMap((entry) => entry.names
+      .filter((name) => name.withoutSuffix)
+      .map((name) => ({ entry, field: name.field, value: name.withoutSuffix }))),
+    {
+      keys: ['value'],
+      includeScore: true,
+      threshold: FUZZY_NAME_THRESHOLD,
+      ignoreLocation: true,
+      ignoreFieldNorm: true,
+      minMatchCharLength: 3,
+    },
+  )
+  return { entries, byNumber, fuzzyNames }
 }

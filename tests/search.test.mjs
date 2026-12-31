@@ -53,7 +53,7 @@ test('matches meaningful tokens in different order without broadening to one tok
   const results = engine.search('Textiles Chandika')
   assert.ok(results.some((result) => result.company.name === 'Chandika Textiles Private Limited' &&
     result.matchType === 'tokens'))
-  assert.ok(results.every((result) => {
+  assert.ok(results.filter((result) => result.matchType !== 'fuzzy-name').every((result) => {
     const name = normalizeCompanyName(result.company.name)
     const former = normalizeCompanyName(result.company.old_name)
     return (name.includes('textiles') && name.includes('chandika')) ||
@@ -119,4 +119,89 @@ test('handles empty, short, invalid, suffix-only, long, and unrelated queries sa
     'Unrelated Quantum Corporation']) {
     assert.deepEqual(engine.search(query), [], query)
   }
+})
+
+test('finds current and former names with common one-character spelling errors', () => {
+  const current = companies[0]
+  for (const query of [
+    'Chndika Textiles',    // missing
+    'Chanddika Textiles',  // added
+    'Chandeka Textiles',   // substituted
+    'Chandkia Textiles',  // transposed
+  ]) {
+    const result = engine.search(query).find((match) => match.company.company_number === current.company_number)
+    assert.equal(result?.matchType, 'fuzzy-name', query)
+    assert.equal(result.matchedField, 'name')
+    assert.ok(result.score >= 0 && result.score <= 0.28)
+  }
+
+  const former = companies.find((company) => company.old_name === 'Everline Foods Pvt Ltd')
+  const formerResult = engine.search('Everlne Foods').find((match) =>
+    match.company.company_number === former.company_number)
+  assert.equal(formerResult?.matchType, 'fuzzy-name')
+  assert.equal(formerResult.matchedField, 'old_name')
+})
+
+test('keeps exact names ahead of fuzzy names and deduplicates their aliases', () => {
+  const exact = { ...companies[0], name: 'Orchid River Private Limited', old_name: 'Orchid River Pvt Ltd' }
+  const misspelled = { ...companies[1], name: 'Orchird River Private Limited', old_name: '' }
+  const results = searchCompanies(buildSearchIndex([misspelled, exact]), 'Orchid River Private Limited')
+  assert.deepEqual(results.map((result) => result.company.company_number),
+    [exact.company_number, misspelled.company_number])
+  assert.deepEqual(results.map((result) => result.matchType), ['exact-name', 'fuzzy-name'])
+  assert.equal(results[0].matchedField, 'name')
+})
+
+test('ranks an exact former name above a fuzzy current name', () => {
+  const former = { ...companies[0], old_name: 'Everline Foods Pvt Ltd' }
+  const fuzzyCurrent = { ...companies[1], name: 'Everlne Foods Private Limited', old_name: '' }
+  const results = searchCompanies(buildSearchIndex([fuzzyCurrent, former]), 'Everline Foods Pvt Ltd')
+  assert.equal(results[0].company.company_number, former.company_number)
+  assert.equal(results[0].matchType, 'exact-name')
+  assert.equal(results[0].matchedField, 'old_name')
+  assert.equal(results[1].matchType, 'fuzzy-name')
+})
+
+test('keeps duplicate real company names distinct under fuzzy matching', () => {
+  const originals = companies.filter((company) => company.name === 'Chandika Textiles Private Limited')
+  const results = engine.search('Chndika Textiles')
+  for (const company of originals) {
+    assert.ok(results.some((result) => result.company.company_number === company.company_number))
+  }
+  assert.equal(new Set(results.map((result) => result.company.company_number)).size, results.length)
+})
+
+test('matches one-edit CINs, rejects two edits, and gives exact CINs priority', () => {
+  const company = companies[0]
+  const cin = company.company_number
+  const variants = [
+    cin.slice(0, 10) + cin.slice(11),
+    cin.slice(0, 10) + '9' + cin.slice(10),
+    cin.slice(0, 10) + (cin[10] === '9' ? '8' : '9') + cin.slice(11),
+    cin.slice(0, 10) + cin[11] + cin[10] + cin.slice(12),
+  ]
+  for (const query of variants) {
+    const result = engine.search(query.toLowerCase()).find((match) =>
+      match.company.company_number === cin)
+    assert.equal(result?.matchType, 'approximate-company-number', query)
+    assert.equal(result.matchedField, 'company_number')
+  }
+  assert.deepEqual(engine.search(cin).map((result) => result.company.company_number), [cin])
+  const twoEdits = cin.slice(0, 10) + '99' + cin.slice(12)
+  assert.ok(!searchCompanies(buildSearchIndex([company]), twoEdits).some((result) =>
+    result.company.company_number === cin))
+})
+
+test('returns all equally plausible approximate CINs after valid prefix matches', () => {
+  const base = companies[0].company_number
+  const first = { ...companies[0], company_number: base.slice(0, -1) + '1' }
+  const second = { ...companies[1], company_number: base.slice(0, -2) + '1' + base.slice(-1) }
+  const results = searchCompanies(buildSearchIndex([second, first]), base)
+  assert.deepEqual(new Set(results.map((result) => result.company.company_number)),
+    new Set([first.company_number, second.company_number]))
+  assert.ok(results.every((result) => result.matchType === 'approximate-company-number'))
+
+  const prefix = first.company_number.slice(0, 20)
+  const ranked = searchCompanies(buildSearchIndex([second, first]), prefix)
+  assert.equal(ranked[0].matchType, 'company-number-prefix')
 })
