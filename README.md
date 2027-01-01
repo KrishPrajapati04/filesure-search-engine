@@ -1,32 +1,22 @@
-# React + TypeScript + Vite
+# FilePick company directory
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A responsive React and TypeScript workspace for discovering companies in a supplied sample dataset. Supports registered/former names, CIN search, conservative typo matching, state/status filters, and pagination.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Use Node 22.17 or newer and install the locked dependencies with `npm ci`. Run `npm run dev` and open the local URL printed by Vite. Data preparation runs automatically before development, tests, and builds.
 
-## React Compiler
+`data/companies.csv` is the source of truth. `src/data/companies.json` is a generated, ignored artifact; missing or invalid CSV records fail preparation with row/field details.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Commands
 
-## Expanding the Oxlint configuration
+- `npm run prepare:data` — validate and generate the dataset.
+- `npm test` — existing Node tests plus frontend integration tests through Vitest.
+- `npm run lint` — Oxlint checks.
+- `npm run build` — TypeScript checking and production build.
+- `npm run preview` — serve the production build locally.
+- `npm run evaluate:search` — reproducible relevance evaluation.
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+The UI uses `useCompanySearch`; search logic stays independent of React in `src/search`. Tests live in `tests/`.
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+See [search evaluation](docs/search-evaluation.md) for measured search quality and [frontend verification](docs/frontend.md) for design, interactions, responsive checks, and limitations. These records are sample data, not a live company registry.

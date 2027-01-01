@@ -4,7 +4,7 @@ import { classifySearchInput, createSearchEngine } from '../search/searchEngine.
 import { filterResults, getFilterOptions } from '../search/filters.ts'
 import { paginateResults } from '../search/pagination.ts'
 
-export type SearchOutcome = 'empty-input' | 'invalid-input' | 'no-search-matches' | 'no-filter-results' | 'results'
+export type SearchOutcome = 'empty-input' | 'incomplete-input' | 'invalid-input' | 'no-search-matches' | 'no-filter-results' | 'results'
 
 const initialState = { query: '', selectedState: '', selectedStatus: '' as CompanyStatus | '', page: 1 }
 
@@ -43,9 +43,10 @@ export function useCompanySearch(companies: readonly Company[]) {
   }, [])
   const resetAll = useCallback(() => setState(initialState), [])
 
-  const inputState = search.input.kind === 'empty' ? 'empty' : search.input.kind === 'invalid' ? 'invalid' : 'valid'
+  const inputState = search.input.kind === 'name' || search.input.kind === 'number' ? 'valid' : search.input.kind
   let outcome: SearchOutcome = inputState === 'empty' ? 'empty-input' : 'results'
   if (inputState === 'invalid') outcome = 'invalid-input'
+  else if (inputState === 'incomplete') outcome = 'incomplete-input'
   else if (search.results.length === 0 && inputState === 'valid') outcome = 'no-search-matches'
   else if (search.results.length > 0 && filtered.length === 0) outcome = 'no-filter-results'
 

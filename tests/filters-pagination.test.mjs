@@ -73,7 +73,7 @@ test('pagination handles final pages, invalid page numbers, and zero results', (
 
 test('shared input classification preserves search acceptance rules', () => {
   assert.equal(classifySearchInput(' \t ').kind, 'empty')
-  for (const query of ['a', '12', 'U1234', 'Private Limited', '!!!', 'x'.repeat(257)]) {
+  for (const query of ['12', 'U1234', 'Private Limited', '!!!', 'x'.repeat(257)]) {
     assert.equal(classifySearchInput(query).kind, 'invalid', query)
     assert.deepEqual(engine.search(query), [])
   }

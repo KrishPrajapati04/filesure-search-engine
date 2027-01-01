@@ -28,7 +28,7 @@ const legalTokens = new Set(['private', 'limited'])
 const maxQueryLength = 256
 
 export type SearchInput =
-  | { kind: 'empty' | 'invalid' }
+  | { kind: 'empty' | 'invalid' | 'incomplete' }
   | { kind: 'number'; query: string }
   | { kind: 'name'; normalizedName: string; nameWithoutSuffix: string; meaningfulTokens: string[] }
 
@@ -45,13 +45,18 @@ export function classifySearchInput(rawQuery: string): SearchInput {
   const normalizedName = normalizeCompanyName(query)
   const nameWithoutSuffix = withoutLegalSuffix(normalizedName)
   const meaningfulTokens = nameWithoutSuffix.split(' ').filter((token) => token && !legalTokens.has(token))
-  if (normalizedName.length < 3 || meaningfulTokens.length === 0) return { kind: 'invalid' }
+  if (meaningfulTokens.length === 0) return { kind: 'invalid' }
+  if (normalizedName.length === 1) return { kind: 'incomplete' }
   return { kind: 'name', normalizedName, nameWithoutSuffix, meaningfulTokens }
 }
 
 type NameMatch = { rank: number; matchType: MatchType; matchedField: NameField }
 
 function matchName(name: IndexedName, query: string, tokens: readonly string[]): NameMatch | null {
+  if (query.length === 2) {
+    return name.tokens.some((token) => !legalTokens.has(token) && token.startsWith(query))
+      ? { rank: 2, matchType: 'prefix', matchedField: name.field } : null
+  }
   if (name.normalized === query) return { rank: 0, matchType: 'exact-name', matchedField: name.field }
   if (name.withoutSuffix === query) return { rank: 1, matchType: 'exact-name-without-suffix', matchedField: name.field }
 

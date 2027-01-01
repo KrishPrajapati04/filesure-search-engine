@@ -10,19 +10,19 @@
     "prebuild": "npm run prepare:data",
     "build": "tsc -b && vite build",
     "pretest": "npm run prepare:data",
-    "test": "node --experimental-strip-types --test",
+    "test": "node --experimental-strip-types --test && vitest run --config vitest.config.ts",
     "preevaluate:search": "npm run prepare:data",
     "evaluate:search": "node --experimental-strip-types scripts/evaluate-search.mjs",
     "lint": "oxlint",
     "preview": "vite preview"
   },
   "dependencies": {
+    "@radix-ui/react-select": "^2.5.3",
     "fuse.js": "^7.5.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.15",
     "@types/node": "^26.6.12",
